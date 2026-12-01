@@ -50,7 +50,7 @@ if (process.argv.includes('--compare')) {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message.slice(0, 160)));
     page.on('response', (r) => r.status() >= 400 && errors.push(`HTTP ${r.status()} ${r.url().slice(0, 100)}`));
-    page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1', 'wa.me'].includes(u.hostname) && u.protocol.startsWith('http')) external.push(u.hostname); });
+    page.on('request', (r) => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1', 'wa.me', new URL(BASE).hostname].includes(u.hostname) && u.protocol.startsWith('http')) external.push(u.hostname); });
     const go = async (p) => { await page.goto(BASE + p, { waitUntil: 'load' }); await page.waitForTimeout(1500); };
     const walk = async () => { const h = await page.evaluate(() => document.body.scrollHeight); for (let y = 0; y < h; y += viewport.height * 0.8) { await page.mouse.wheel(0, viewport.height * 0.8); await page.waitForTimeout(200); } await page.waitForTimeout(5000); };
     const drawer = () => page.evaluate(() => !!document.querySelector('#hs-cart[open]'));
@@ -74,7 +74,7 @@ if (process.argv.includes('--compare')) {
     await page.locator('.hs-opt label').nth(2).click(); await page.waitForTimeout(500);
     check('variant selection', page.url().includes('variant='));
     await page.locator('[data-wa-product]').click(); await page.waitForTimeout(1200);
-    check('product WhatsApp order', opened.at(-1)?.includes('923701449631') && opened.at(-1).includes('Tailored Three-Seater Sofa') && opened.at(-1).includes('localhost'));
+    check('product WhatsApp order', opened.at(-1)?.includes('923701449631') && opened.at(-1).includes('Tailored Three-Seater Sofa') && opened.at(-1).includes(new URL(BASE).hostname));
     for (const p of context.pages()) if (p !== page) await p.close();
     await page.locator('[data-add]').first().click(); await page.waitForTimeout(1500);
     check('add to cart opens drawer', (await drawer()) && (await page.locator('#hs-cart .hs-line').count()) === 1);

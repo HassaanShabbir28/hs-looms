@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /cart
 Disallow: /checkout
 Disallow: /search
-Sitemap: https://hs-looms.pages.dev/sitemap.xml
+Sitemap: https://shop.hs-loom.workers.dev/sitemap.xml

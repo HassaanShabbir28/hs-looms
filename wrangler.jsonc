@@ -1,6 +1,6 @@
 // Tells Cloudflare to publish the ready-built files in "dist". There is nothing to build.
 {
-  "name": "hs-looms",
+  "name": "shop",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
