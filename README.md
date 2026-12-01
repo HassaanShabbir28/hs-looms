@@ -6,20 +6,24 @@ A copy of the Shopify storefront that runs without a Shopify plan. Orders and fo
 Double-click **`preview.bat`**. It opens http://localhost:8080. Close the black window to stop.
 (Opening the HTML files directly will not work.)
 
-## Publish after you approve (Cloudflare Pages, free)
-1. Create an account at dash.cloudflare.com.
-2. Workers & Pages > Create > Pages > **Upload assets**.
-3. Choose a project name (this becomes `name.pages.dev`).
-4. Upload the **`dist`** folder and deploy.
-5. If your address is not `hs-looms.pages.dev`, put the real one in `config.json` as `siteUrl`, rebuild, and upload again.
-6. Optional: add the site in Google Search Console and submit `/sitemap.xml`.
+## Hosting (Cloudflare, connected to this repository)
+`wrangler.jsonc` publishes the `dist` folder. In the Cloudflare project keep:
+
+| Setting | Value |
+|---|---|
+| Build command | empty |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+
+Every push to `main` redeploys. After you know the live address, put it in `site-settings.json` as
+`siteUrl`, rebuild and push. Optional: add the site in Google Search Console and submit `/sitemap.xml`.
 
 ## Change products, prices or text
 Edit them in your Shopify admin or Theme Editor as usual, then rebuild from the project folder:
 
     node static-site/build.mjs
 
-and upload `dist` again. The build only reads from Shopify. Anything edited by hand inside `dist` is replaced.
+and commit and push. The build only reads from Shopify. Anything edited by hand inside `dist` is replaced.
 
 ## Differences from the Shopify version
 | Feature | Here |
@@ -32,7 +36,7 @@ and upload `dist` again. The build only reads from Shopify. Anything edited by h
 | Privacy policy | Rewritten for this site: please review it |
 
 ## Optional: also receive forms by email
-Put a Google Apps Script web app URL in `config.json` as `formEndpoint` and rebuild. Use this script
+Put a Google Apps Script web app URL in `site-settings.json` as `formEndpoint` and rebuild. Use this script
 (script.google.com > New project > Deploy > Web app, execute as you, access anyone):
 
     function doPost(e) {

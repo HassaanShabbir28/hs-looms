@@ -9,7 +9,7 @@ import { POLICIES } from '../content/policies.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(HERE, 'dist');
-const config = JSON.parse(fs.readFileSync(path.join(HERE, 'config.json'), 'utf8'));
+const config = JSON.parse(fs.readFileSync(path.join(HERE, 'site-settings.json'), 'utf8'));
 const SITE = config.siteUrl.replace(/\/$/, '');
 const password = (fs.readFileSync(path.join(ROOT, '.env'), 'utf8').match(/store\s*password\s*:\s*(\S+)/i) || [])[1];
 const ORIGIN = `https://${SHOP}`;
