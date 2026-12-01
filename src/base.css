@@ -1,0 +1,25 @@
+/* Base styles the storefront relies on (our own replacement for the Shopify theme's foundation). */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:Roboto,sans-serif;font-size:16px;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{margin:0 0 .5em;font-family:Poppins,sans-serif}
+h1{font-size:3.5rem}h2{font-size:3rem}h3{font-size:2rem}
+p{margin:0 0 1em}
+ul,ol{padding-left:1.4em}
+img,video,canvas,svg{max-width:100%}
+img,video{display:block;height:auto}
+a{color:inherit;text-underline-offset:.15em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{line-height:inherit}
+figure,blockquote{margin:0}
+fieldset{min-width:0}
+[hidden]{display:none!important}
+dialog:not([open]){display:none}
+#header-group{display:contents}
+.hs-header-wrap{position:sticky;top:0;z-index:40}
+.page-wrapper{display:flex;flex-direction:column}
+#MainContent{flex:1}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.hs-skip{position:absolute;left:-999px;top:0;background:#171716;color:#fff;padding:10px 16px;z-index:100}.hs-skip:focus{left:8px;top:8px}
+.hs-section h1,.hs-section h2,.hs-section h3{text-transform:none}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
